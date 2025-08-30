@@ -1,0 +1,41 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Quiz Results</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bitcount+Prop+Single:wght@100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="results.css">
+  </head>
+  <body>
+    <h1>Your Quiz Results</h1>
+    <div class="results-box">
+    <div id="score"></div>
+    <div id="answers"></div>
+  
+    <button class="btn" onclick="window.location.href='quiz.html'">Play Again</button>
+    </div>
+<script>
+  const score = localStorage.getItem("quizScore");
+  const total = localStorage.getItem("quizTotal");
+  const feedback = localStorage.getItem("quizFeedback");
+
+  const scoreContainer = document.getElementById("score");
+  const answersContainer = document.getElementById("answers");
+
+ 
+  scoreContainer.innerHTML = `<h2>Score: ${score}/${total}</h2>`;
+
+  
+  if (parseInt(score) === parseInt(total)) {
+    scoreContainer.innerHTML += `<p style="color: black; font-weight:550;font-size:30px;"> Well done! Your brain is braining. </p>`;
+  }
+
+  
+  answersContainer.innerHTML = feedback;
+</script>
+
+   
+  </body>
+</html>

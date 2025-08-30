@@ -1,0 +1,66 @@
+body { 
+  font-family:Bitcount Prop Single;
+  max-width: 1200px;
+  margin: 40px auto; 
+  text-align: center; 
+  background-color:rgb(116, 182, 185);cursor:default; 
+ 
+}
+      h1 { 
+        color:black; 
+        font-size: 40px;
+ 
+      }
+      .correct { 
+        text-align: left;
+        color:black;
+         font-weight: 550;
+         font-size: 20px;
+      }
+      .wrong { 
+        text-align: left;
+        color:black;
+        font-weight: 550;
+        font-size: 20px;
+      }
+      .btn { 
+        background-color: black;
+        color: #abebe6;
+        font-family: Bitcount Prop Single;
+        margin-top: 20px; 
+        padding: 15px 18px; 
+        font-size: 22px; 
+        cursor: pointer; 
+        border-radius: 10px;
+        transition: all 0.3s ease;
+      }
+      .btn:hover{
+        opacity:0.9px;
+  transform:translateY(-3px);
+  box-shadow:
+  0 0 20px rgba(255, 255, 255),
+0 0 20px rgba(255, 255, 255),
+0 0 20px rgb(255, 255, 255);
+    }
+    .results-box{
+      
+       display:flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+font-family: Bitcount Prop Single;
+  cursor:default;
+  font-size: 45px;
+  padding:20px;
+  background-color: rgb(172, 227, 230);
+  border:3px solid rgb(51, 92, 95);
+  border-radius: 10px;
+  box-shadow: 0 0 10px #00c3ff33;
+  
+}
+    #score{
+      font-size: 40px;
+    }
+ 
+    

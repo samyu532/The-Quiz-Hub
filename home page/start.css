@@ -1,0 +1,105 @@
+.smart-access {
+  height: 300px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  font-size: 150px;
+  background:rgb(47, 116, 125);;
+  color: rgb(174, 245, 244);
+  border-radius: 12px;
+  margin: 20px auto;
+  position: relative;
+  overflow: hidden;
+}
+
+.smart-access::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    120deg,
+    rgba(215, 208, 208, 0.6),
+    rgba(255, 255, 255, 0)
+  );
+  transform: skewX(-10deg);
+  animation: shine 4s infinite;
+  pointer-events: none;
+}
+
+@keyframes shine {
+  0% {
+    left: -100%;
+  }
+  50% {
+    left: 100%;
+  }
+  100% {
+    left: 100%;
+  }
+}
+body{
+  background-color:rgb(116, 182, 185);
+  
+}
+p{
+  display:flex;
+  justify-content: left;
+  align-items: left;
+  text-align: left;
+  font-family:Bitcount Prop Single;
+  cursor:default;
+}
+.start-button{
+  background-color: rgb(47, 116, 125);
+  color: white;
+  padding: 30px;
+  width: 500px;
+  border: none;
+  border-radius: 10px;
+  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.15);
+  font-size: 25px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: 'Bitcount Prop Single', sans-serif;
+  display: block;
+  margin: 0 auto;
+  margin-top: 20px;
+  text-decoration: none;
+  text-align: center;
+}
+
+
+.start{
+  display: flex;
+  justify-content: center;
+}
+
+.start-button:hover{
+  opacity:0.7px;
+  transform:translateY(-5px);
+  box-shadow:
+  0 0 20px rgb(145, 248, 255),
+  0 0 20px rgb(145, 248, 255),
+  0 0 20px rgb(145, 248, 255);
+}
+.quiz-rules{
+  padding:15px;
+  display:flex;
+  justify-content: center;
+  align-self: center;
+  font-size:20px;
+  padding-bottom:0;
+}
+.rules{
+  padding:15px;
+  display:flex;
+  justify-content: center;
+  align-self:center;
+  font-size:18px;
+  margin-top:-15px;
+  margin-bottom:30px;
+}

@@ -1,0 +1,98 @@
+body{
+   background-color:rgb(116, 182, 185);
+  
+}
+.copy{
+   display:flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  font-family:Bitcount Prop Single;
+  cursor:default;
+  font-size: 45px;
+  margin-top: 50px;
+}
+.paste{
+  display:flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+font-family:Bitcount Prop Single;
+  cursor:default;
+  font-size: 45px;
+  margin:50px;
+  padding:30px;
+  background-color: rgb(172, 227, 230);
+  border:3px solid rgb(51, 92, 95);
+  border-radius: 10px;
+  box-shadow: 0 0 10px #00c3ff33;
+  padding-top: 20px;
+}
+ .paste textarea {
+      width: 100%;
+      height: 200px;
+      padding: 10px;
+      font-size: 16px;
+      border:none;
+      border-radius:10px;
+      resize: none;
+      background-color: #111;
+      color: #abebe6;
+      outline: none;
+      margin-bottom: 50px;
+    }
+    
+.paste label {
+  font-size: 25px; 
+  margin-top: 20px;
+}
+
+
+.paste input[type="number"] {
+  font-family: 'Bitcount Prop Single', sans-serif;
+  font-size: 20px; 
+  color: black;  
+  background-color: rgb(200, 255, 255); 
+  border: none;
+  border-radius: 10px;
+  padding: 2px 5px;
+  margin-left: 10px; 
+  box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+  outline: none;
+  width: 100px;
+  text-align: center;
+}
+
+    .gen-button{
+ 
+  background-color:rgb(47, 116, 125);
+  color:black;
+  padding: 30px;
+  width: 250px;
+  border: none;
+  border-radius: 45px;
+  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.15);
+  font-size: 25px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: 'Bitcount Prop Single', sans-serif;
+  display: block;
+  margin:0 auto;
+  margin-top: 50px;
+  margin-bottom:50px;
+  text-decoration: none;
+  text-align: center;
+  
+    }
+    .gen-button:hover{
+   opacity:0.7px;
+  transform:translateY(-5px);
+  box-shadow:
+  0 0 20px rgb(255, 255, 255),
+0 0 20px rgb(255, 255, 255),
+0 0 20px rgb(255, 255, 255);
+  .gen{
+    justify-content: center;
+    align-items: center;
+  }

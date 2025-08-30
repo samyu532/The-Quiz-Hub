@@ -1,0 +1,46 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Quiz Hub</title>
+     <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bitcount+Prop+Single:wght@100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="para.css" />
+   
+  </head>
+  <body>
+    <div class="paste">
+      <p>Copy and Paste your text here </p>
+
+      <textarea id="userText" placeholder="Paste your text here"></textarea>
+      <div>
+        <label>
+          Number of questions:
+          <input id="numQ" type="number" value="5" min="1" max="20" />
+        </label>
+      </div>
+
+      <button class="gen-button" id="gen-button">Generate Quiz</button>
+    </div>
+
+    <script>
+      document.getElementById("gen-button").addEventListener("click", () => {
+        const text = document.getElementById("userText").value.trim();
+        const numQ = document.getElementById("numQ").value;
+
+        if (!text) {
+          alert("Please paste some text");
+          return;
+        }
+
+        
+        localStorage.setItem("quizParagraph", text);  
+        localStorage.setItem("quizNumQ", numQ);
+
+        
+        window.location.href = "quiz.html";
+      });
+    </script>
+  </body>
+</html>

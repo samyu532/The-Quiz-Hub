@@ -1,0 +1,127 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Play Quiz</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bitcount+Prop+Single:wght@100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="quiz.css">
+  </head>
+  <body>
+    <div class="wrap">
+      <h1>Play and Slay</h1>
+      <div id="status">Your quiz is getting cooked...</div>
+      <form id="quizForm"></form>
+      <button class="btn" id="submitBtn" style="display:none;">Submit Quiz</button>
+      <div id="result"></div>
+    </div>
+<script>
+async function loadQuiz() {
+  const text = localStorage.getItem("quizParagraph");
+  const numQ = localStorage.getItem("quizNumQ") || 5;
+
+  if (!text) {
+    document.getElementById("status").textContent = "Go back and paste text first.";
+    return;
+  }
+
+  try {
+    const res = await fetch("http://localhost:3000/generate-quiz", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ text, num_questions: Number(numQ) }),
+    });
+
+    const data = await res.json();
+    console.log("DEBUG RESPONSE FROM SERVER:", data);
+
+    document.getElementById("status").textContent = "";
+
+    if (Array.isArray(data.quiz) && data.quiz.length) {
+      renderQuiz(data.quiz);
+      return;
+    }
+
+    if (data.raw && typeof data.raw === "string") {
+      document.getElementById("status").textContent = "AI returned plain text — showing it below:";
+      document.getElementById("quizForm").innerText = data.raw;
+      return;
+    }
+
+    if (typeof data.quiz === "string") {
+      document.getElementById("status").textContent = "AI returned text — trying to parse client-side.";
+      const parsed = parsePlainTextQuizClient(data.quiz);
+      if (parsed.length) { renderQuiz(parsed); return; }
+      document.getElementById("quizForm").innerText = data.quiz;
+      return;
+    }
+
+    document.getElementById("status").textContent = "No quiz generated.";
+  } catch (err) {
+    document.getElementById("status").textContent = "❌ Error: " + err.message;
+  }
+}
+
+function renderQuiz(questions) {
+  const quizForm = document.getElementById("quizForm");
+  quizForm.innerHTML = "";
+  questions.forEach((q, i) => {
+    const div = document.createElement("div");
+    div.className = "question";
+    div.innerHTML = `<p><strong>Q${i+1}:</strong> ${q.question}</p>`;
+    const opts = document.createElement("div");
+    opts.className = "options";
+    (q.options || []).forEach((opt, j) => {
+      const id = `q${i}_opt${j}`;
+      opts.innerHTML += `<label><input type="radio" name="q${i}" value="${opt}" id="${id}"> ${opt}</label>`;
+    });
+    div.appendChild(opts);
+    quizForm.appendChild(div);
+  });
+
+  document.getElementById("submitBtn").style.display = "inline-block";
+  document.getElementById("submitBtn").onclick = (e) => {
+    e.preventDefault();
+    let score = 0;
+    let feedback = "";
+    questions.forEach((q,i) => {
+      const selected = quizForm.querySelector(`input[name="q${i}"]:checked`);
+      if (selected && selected.value === q.answer) {
+        score++;
+        feedback += `<p class="correct">Q${i+1}: Correct ✅ (${q.answer})</p>`;
+      } else {
+        feedback += `<p class="wrong">Q${i+1}: Wrong ❌ (Correct: ${q.answer})</p>`;
+      }
+    });
+
+    
+    localStorage.setItem("quizScore", score);
+    localStorage.setItem("quizTotal", questions.length);
+    localStorage.setItem("quizFeedback", feedback);
+
+    
+    window.location.href = "results.html";
+  };
+}
+
+function parsePlainTextQuizClient(raw) {
+  raw = raw.replace(/```json|```/g, "").trim();
+  const blocks = raw.split(/\n\s*\d+\s*[\.\)]\s*/).filter(Boolean);
+  const out = blocks.map(b => {
+    const lines = b.split("\n").map(l=>l.trim()).filter(Boolean);
+    if (!lines.length) return null;
+    const question = lines[0].replace(/^\*\*|\*\*$/g,"").trim();
+    const optionLines = lines.filter(l=>/^[a-d]\s*[\)\.]/i.test(l));
+    const options = optionLines.map(l=>l.replace(/^[a-d]\s*[\)\.]\s*/i,"").replace(/\*\*/g,"").trim());
+    const ansLine = lines.find(l=>/correct answer|answer[:]/i.test(l) || /\*\*/.test(l));
+    let answer = ansLine ? ansLine.split(":").pop().replace(/\*\*/g,"").trim() : (options[0]||"");
+    return { question, options, answer };
+  }).filter(Boolean);
+  return out;
+}
+
+loadQuiz();
+</script>
+  </body>
+</html>
